@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operate Legally – Mini Starter Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --coral: #E8604A;
+    --coral-light: #F4897A;
+    --dark: #1A1410;
+    --cream: #FAF6F0;
+    --warm-gray: #F0EAE0;
+    --text: #2C2018;
+    --muted: #7A6E65;
+    --highlight: #FFF3D4;
+    --green: #3D7A5A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #E8E0D5;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* PAGE WRAPPER */
+  .page {
+    width: 816px;
+    margin: 32px auto;
+    background: var(--cream);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ── PAGE 1: COVER ── */
+  .cover {
+    min-height: 1056px;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 72px;
+    position: relative;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,96,74,0.25) 0%, transparent 70%);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,96,74,0.12) 0%, transparent 70%);
+  }
+
+  .cover-badge {
+    background: var(--coral);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    line-height: 1.05;
+    color: white;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .cover h1 span {
+    color: var(--coral);
+  }
+
+  .cover-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 700;
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 56px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--coral);
+    margin-bottom: 32px;
+  }
+
+  .cover-author {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .cover-author strong {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .cover-page-num {
+    position: absolute;
+    bottom: 40px; right: 56px;
+    color: rgba(255,255,255,0.2);
+    font-size: 120px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 1;
+    z-index: 0;
+  }
+
+  /* ── SHARED CONTENT STYLES ── */
+  .content-page {
+    min-height: 1056px;
+    padding: 64px 72px;
+    position: relative;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 44px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--warm-gray);
+  }
+
+  .page-number {
+    background: var(--coral);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .page-footer {
+    position: absolute;
+    bottom: 28px; left: 72px; right: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--warm-gray);
+    padding-top: 14px;
+  }
+
+  .footer-brand {
+    font-size: 11px;
+    color: var(--coral);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* SECTION HEADING */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    margin-top: 32px;
+  }
+
+  h2:first-of-type { margin-top: 0; }
+
+  p {
+    color: #3A2E26;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--coral);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--dark);
+  }
+
+  .highlight-box strong {
+    color: var(--coral);
+  }
+
+  /* DARK BOX */
+  .dark-box {
+    background: var(--dark);
+    color: white;
+    padding: 22px 26px;
+    border-radius: 10px;
+    margin: 22px 0;
+  }
+
+  .dark-box p {
+    color: rgba(255,255,255,0.75);
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .dark-box .label {
+    color: var(--coral-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* STEP CARDS */
+  .step-card {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    background: var(--coral);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-content h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .step-content p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--warm-gray);
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 20px; height: 20px;
+    min-width: 20px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+
+  .check-icon::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: #FFF0ED;
+    border: 1.5px solid var(--coral);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+
+  .warning-box .warn-title {
+    font-weight: 600;
+    color: var(--coral);
+    font-size: 13px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .warning-box p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--dark);
+  }
+
+  /* 2-COLUMN GRID */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: var(--warm-gray);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .card h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* TERM PILL */
+  .term-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .term-pill {
+    background: var(--coral);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  .term-def {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* UPGRADE CTA */
+  .cta-box {
+    background: var(--dark);
+    border-radius: 14px;
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .cta-box p {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    max-width: 440px;
+    margin: 0 auto 24px;
+  }
+
+  .cta-price {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 12px 32px;
+    border-radius: 6px;
+  }
+
+  .cta-features {
+    list-style: none;
+    margin: 18px 0 0;
+    text-align: left;
+    display: inline-block;
+  }
+
+  .cta-features li {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    padding: 4px 0;
+  }
+
+  .cta-features li::before {
+    content: '→ ';
+    color: var(--coral-light);
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ PAGE 1: COVER ════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-badge">$9 Mini Guide · Joss Consulting Group</div>
+    <h1>Operate<br><span>Legally</span></h1>
+    <div class="cover-sub">Your Quick-Start License &amp; Permit Guide</div>
+    <div class="cover-divider"></div>
+    <p class="cover-desc">
+      Everything a new business owner needs to know about licenses, permits, and staying legally compliant — explained in plain, simple English. No legal jargon. No fluff.
+    </p>
+    <div class="cover-author">By <strong>Yoldine Joscirin</strong> · Joss Consulting Group</div>
+    <div class="cover-page-num">01</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PAGE 2 ════════════════════════════════ -->
+<div class="page">
+  <div class="content-page">
+    <div class="page-header">
+      <div class="page-number">2</div>
+      <div class="page-title">Why Licenses &amp; Permits Actually Matter</div>
+    </div>
+
+    <div class="section-label">The Big Mistake Most New Owners Make</div>
+    <p>Many new entrepreneurs think that once they set up their LLC and open a business bank account, they're ready to go. <strong>Not quite.</strong> Those are just the first steps. Before you open your doors (or your website), you likely need one or more licenses and permits too.</p>
+
+    <div class="warning-box">
+      <div class="warn-title">⚠ If you skip this step…</div>
+      <p>Your business can be <strong>fined, shut down, or forced to undo expensive renovations</strong>. These are real consequences that happen to real business owners every day.</p>
+    </div>
+
+    <h2>What's the Difference?</h2>
+
+    <div class="term-row">
+      <span class="term-pill">Business License</span>
+      <span class="term-def">Permission from your city or county to operate a business in a specific location. Think of it as your official "permission slip."</span>
+    </div>
+    <div class="term-row">
+      <span class="term-pill">Permit</span>
+      <span class="term-def">Approval for a specific activity — like building a wall, installing a sign, or selling food. Different from a license.</span>
+    </div>
+    <div class="term-row">
+      <span class="term-pill">Zoning</span>
+      <span class="term-def">Rules about what type of business can operate in a specific area. Not every location allows every type of business.</span>
+    </div>
+    <div class="term-row">
+      <span class="term-pill">State License</span>
+      <span class="term-def">Required for certain professions (hair stylist, contractor, nurse, real estate agent, etc.) — separate from your city license.</span>
+    </div>
+
+    <div class="highlight-box">
+      <p><strong>Real Example:</strong> In Orlando, FL, some businesses need a license from <em>both</em> Orange County AND the City of Orlando. One is not enough. Always check with both your city and county to be sure.</p>
+    </div>
+
+    <h2>3 Benefits of Getting Licensed the Right Way</h2>
+    <div class="two-col">
+      <div class="card">
+        <h4>✅ Stay Open</h4>
+        <p>A valid license keeps your business legally operating. Without one, you risk closure at any time.</p>
+      </div>
+      <div class="card">
+        <h4>🤝 Build Trust</h4>
+        <p>Customers feel safer doing business with a licensed company. It signals professionalism.</p>
+      </div>
+      <div class="card">
+        <h4>🛡 Protect Yourself</h4>
+        <p>Avoid fines, lawsuits, and penalties that can wipe out your profits before you even get started.</p>
+      </div>
+      <div class="card">
+        <h4>📋 Open Doors</h4>
+        <p>Banks, landlords, and vendors often require proof of licensing before doing business with you.</p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-brand">Operate Legally · Mini Guide</span>
+      <span class="footer-note">Joss Consulting Group</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PAGE 3 ════════════════════════════════ -->
+<div class="page">
+  <div class="content-page">
+    <div class="page-header">
+      <div class="page-number">3</div>
+      <div class="page-title">Before You Sign a Lease — Do This First</div>
+    </div>
+
+    <div class="section-label">This section could save you thousands of dollars</div>
+    <p>Signing a lease on a space before doing your homework is one of the most common (and costly) mistakes new business owners make. Here's what to check <em>before</em> you commit.</p>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Check the Zoning</h3>
+        <p>Call your city's zoning or planning department and ask: <em>"Is this address zoned for [your type of business]?"</em> Not all areas allow restaurants, salons, daycares, or warehouses. This one call can save you from a very expensive mistake.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Contact Code Enforcement</h3>
+        <p>This department checks if a building is up to safety standards. Ask if there are any open violations on the property. Important: as a tenant, <strong>you may be responsible for fixing them</strong> — even if the problem existed before you arrived.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Check for Property Liens</h3>
+        <p>A lien is a legal claim on a property for unpaid bills. A space with a lien can delay your business license or cost you money. Search your county clerk or property appraiser's website to verify.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Ask About COU &amp; COO</h3>
+        <p>Ask the landlord: <em>"Does this space have a Certificate of Use (COU) or Certificate of Occupancy (COO)?"</em> These confirm the building is approved for business use. If it doesn't have these, you may not be able to open until they're obtained.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:10px;">
+      <div class="warning-box" style="margin:0;">
+        <div class="warn-title">⚠ Real Case: Zoning Mistake</div>
+        <p>A restaurant owner signed a lease for a great location. Later they found out the area wasn't zoned for restaurants. They couldn't open — and still had to pay rent while fixing it.</p>
+      </div>
+      <div class="warning-box" style="margin:0;">
+        <div class="warn-title">⚠ Real Case: No Permits</div>
+        <p>A store owner removed walls and added wiring without a permit. The city stopped the work, issued fines, and made them undo everything — costing thousands.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:18px;">
+      <p><strong>Key Rule:</strong> Always get your building, electrical, or remodeling permits <em>before</em> starting any work. In some cities, only a licensed contractor can pull those permits — not the business owner.</p>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-brand">Operate Legally · Mini Guide</span>
+      <span class="footer-note">Joss Consulting Group</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PAGE 4 ════════════════════════════════ -->
+<div class="page">
+  <div class="content-page">
+    <div class="page-header">
+      <div class="page-number">4</div>
+      <div class="page-title">How to Get Licensed in 3 Simple Steps</div>
+    </div>
+
+    <div class="section-label">Step-by-step process for any business type</div>
+
+    <div class="dark-box">
+      <div class="label">Step 1</div>
+      <p style="color:white; font-size:15px; font-weight:600; margin-bottom:8px;">Find Out Who Issues Your License</p>
+      <p>Start by contacting your <strong style="color:var(--coral-light)">City Hall, Business Tax Office,</strong> or <strong style="color:var(--coral-light)">County Clerk's Office</strong>. These are the main places that issue local business licenses. You can also visit <strong style="color:var(--coral-light)">municode.com</strong> — a free website that shows your city's official business laws and requirements. Just search your city name.</p>
+    </div>
+
+    <div class="dark-box">
+      <div class="label">Step 2</div>
+      <p style="color:white; font-size:15px; font-weight:600; margin-bottom:8px;">Gather Your Documents &amp; Apply</p>
+      <p>Most applications are done online or in person. You'll typically need: a <strong style="color:var(--coral-light)">valid photo ID</strong>, your <strong style="color:var(--coral-light)">LLC or business registration</strong>, your <strong style="color:var(--coral-light)">lease or property address</strong>, and any professional licenses your field requires. Fees range from $50 to a few hundred dollars depending on your location and business type.</p>
+    </div>
+
+    <div class="dark-box">
+      <div class="label">Step 3</div>
+      <p style="color:white; font-size:15px; font-weight:600; margin-bottom:8px;">Check If You Need a State License</p>
+      <p>Some industries require a <strong style="color:var(--coral-light)">state-level license</strong> in addition to your city/county license. This applies to: <strong style="color:var(--coral-light)">Cosmetologists, contractors, electricians, nurses, real estate agents, insurance agents, and accountants.</strong> Check your state's licensing board website for your specific field.</p>
+    </div>
+
+    <h2>Home-Based &amp; Special Businesses</h2>
+    <p>Running your business from home? You still need to check the rules. Key things to know:</p>
+
+    <ul class="checklist">
+      <li><span class="check-icon"></span>Your city has zoning rules about what you can do in a residential area — even from home.</li>
+      <li><span class="check-icon"></span>If you're in an apartment or HOA community, your lease or HOA rules may restrict business activities.</li>
+      <li><span class="check-icon"></span>Even online-only businesses should be disclosed to your landlord to avoid lease violations.</li>
+      <li><span class="check-icon"></span>Daycares, food businesses, and beauty services from home often need extra approvals and inspections.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p><strong>Pro Tip:</strong> If the permit process feels overwhelming, consider hiring a <strong>permit expeditor</strong>. They handle the paperwork, communicate with the city, and help you avoid costly delays — especially helpful if you're working on a deadline.</p>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-brand">Operate Legally · Mini Guide</span>
+      <span class="footer-note">Joss Consulting Group</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PAGE 5 ════════════════════════════════ -->
+<div class="page">
+  <div class="content-page">
+    <div class="page-header">
+      <div class="page-number">5</div>
+      <div class="page-title">Your Master Checklist &amp; Next Steps</div>
+    </div>
+
+    <div class="section-label">Use this before you open your doors</div>
+
+    <div class="two-col">
+      <div>
+        <p style="font-weight:600; color:var(--dark); margin-bottom:10px;">📍 Before Signing a Lease</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span>Verify zoning allows your business type</li>
+          <li><span class="check-icon"></span>Check for open code violations</li>
+          <li><span class="check-icon"></span>Search for property liens online</li>
+          <li><span class="check-icon"></span>Confirm if both city AND county licenses are needed</li>
+          <li><span class="check-icon"></span>Ask landlord for COU / COO documents</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:600; color:var(--dark); margin-bottom:10px;">📋 Licenses &amp; Permits</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span>Apply for city or county business license</li>
+          <li><span class="check-icon"></span>Check if a state license is required for your field</li>
+          <li><span class="check-icon"></span>Get building/electrical permits before renovating</li>
+          <li><span class="check-icon"></span>Get your Certificate of Use (COU) or Certificate of Occupancy (COO) before opening</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:4px;">
+      <div>
+        <p style="font-weight:600; color:var(--dark); margin-bottom:10px;">💰 Sales Tax (if selling products)</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span>Register for a Sales Tax Permit with your state's Dept. of Revenue</li>
+          <li><span class="check-icon"></span>Know which products/services are taxable in your state</li>
+          <li><span class="check-icon"></span>File sales tax returns on your assigned schedule (monthly, quarterly, or annually)</li>
+          <li><span class="check-icon"></span>Keep records for at least 3–5 years</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:600; color:var(--dark); margin-bottom:10px;">🔄 Staying Compliant</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span>Set calendar reminders for license renewals (usually every 1–2 years)</li>
+          <li><span class="check-icon"></span>Check municode.com for any regulation updates</li>
+          <li><span class="check-icon"></span>Keep copies of all licenses and permits in one place</li>
+          <li><span class="check-icon"></span>Contact your local licensing office immediately if you fall behind</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Ready to Go Deeper?</h3>
+      <p>This mini guide gives you the foundation. The full 21-page guide covers every detail — including food business licensing, health permits, sales tax filing step-by-step, real-life case studies, and direct government resource links.</p>
+      <a href="https://start.jossconsultinggroup.com/payment-link/69c0e72bc1b7344f595a6850" target="_blank" style="display:inline-block; text-decoration:none;"><div class="cta-price">Get the Full Guide — Only $35</div></a>
+      <ul class="cta-features">
+        <li>Full breakdown of every permit type (COU, COO, COC, Building, Electrical)</li>
+        <li>Step-by-step sales tax collection &amp; filing guide</li>
+        <li>Health permits &amp; food business licensing section</li>
+        <li>Municode Library walkthrough &amp; government resource links</li>
+        <li>License Record Tracking Template included</li>
+      </ul>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-brand">Operate Legally · Mini Guide</span>
+      <span class="footer-note"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d2e282d2d322f291d37322e2e3e32332e2
